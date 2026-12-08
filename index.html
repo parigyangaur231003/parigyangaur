@@ -379,7 +379,7 @@ canvas.footer-binary-portrait{filter:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="journey.css?v=mobile-ring-2">
 </head>
 <body>
 <canvas id="net"></canvas><canvas id="net2"></canvas><div id="glow"></div>
@@ -965,6 +965,6 @@ const K='ArrowUpArrowUpArrowDownArrowDownArrowLeftArrowRightArrowLeftArrowRightb
 addEventListener('keydown',e=>{if(document.activeElement===inp)return;kb=(kb+e.key).slice(-K.length);if(kb===K){window.kon=1;$('#pt').classList.toggle('off');document.documentElement.style.setProperty('--acc','#38e8a0');document.documentElement.style.setProperty('--node','56,232,160')}});
 </script>
 <script src="footer-scene.js?v=portrait-motion" defer></script>
-<script src="journey.js?v=journey-media" defer></script>
+<script src="journey.js?v=mobile-ring-2" defer></script>
 </body>
 </html>

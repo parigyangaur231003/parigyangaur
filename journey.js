@@ -32,6 +32,29 @@
       ],
     },
     {
+      name: 'Campus life',
+      moments: [
+        {
+          file: 'campus-portrait', title: 'Campus portrait',
+          caption: 'On the lawn in front of the campus buildings.',
+          alt: 'Parigyan smiling in a white shirt in front of a red brick campus building',
+          position: '50% 72%',
+        },
+        {
+          file: 'data-structures-study', title: 'Data structures study session',
+          caption: 'A group study session on sorting, stacks, and queues.',
+          alt: 'Classmates working around a table in front of a whiteboard with data structures notes',
+          ringRatio: '2 / 1',
+        },
+        {
+          file: 'campus-classmates', title: 'With my classmates',
+          caption: 'A group photo on the brick steps.',
+          alt: 'A large group of classmates posing together on outdoor brick steps',
+          ringRatio: '16 / 10',
+        },
+      ],
+    },
+    {
       name: 'Coding',
       moments: [
         {
@@ -159,6 +182,7 @@
   const dialogTitle = dialog.querySelector('h3');
   const dialogDescription = dialog.querySelector('.journey-dialog-description');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const compactRing = window.matchMedia('(max-width: 700px)');
   const videoPreviews = new Map();
 
   let moments = [];
@@ -195,19 +219,22 @@
 
   function paintRing() {
     if (!isRing()) return;
-    const gap = moments.length > 3 ? .5 : 0;
+    const compact = compactRing.matches;
+    const gap = !compact && moments.length > 3 ? .5 : 0;
+    const step = compact ? .92 : angleStep;
+    const visibleLimit = compact ? step * Math.min(1.48, moments.length / 2) : Math.PI;
     for (const [index, card] of cards.entries()) {
-      const angle = offsetFromCenter(index - position - gap) * angleStep;
+      const angle = offsetFromCenter(index - position - gap) * step;
       const distance = Math.abs(angle);
-      card.classList.toggle('is-visible', distance < Math.PI);
-      if (distance >= Math.PI) continue;
+      card.classList.toggle('is-visible', distance < visibleLimit);
+      if (distance >= visibleLimit) continue;
 
       const cosine = Math.cos(angle);
       const x = radius * Math.sin(angle);
       const z = radius * (cosine - 1);
       const frontFacesCamera = (perspective + radius) * cosine >= radius;
-      const face = frontFacesCamera ? angle : angle - Math.sign(angle) * Math.PI;
-      const fade = Math.min(1, (Math.PI - distance) * 5);
+      const face = compact || frontFacesCamera ? angle : angle - Math.sign(angle) * Math.PI;
+      const fade = Math.min(1, (visibleLimit - distance) * (compact ? 1.45 : 5));
       card.style.setProperty('--ring-transform',
         `translate(-50%, -50%) translate3d(${x}px, 0, ${z}px) rotateY(${face}rad)`);
       card.style.setProperty('--ring-depth', String(Math.round(1000 * (1 + cosine))));
@@ -220,7 +247,7 @@
     const moment = moments[selectedIndex];
     if (announce) status.textContent = `${moment.title}. ${selectedIndex + 1} of ${moments.length}.`;
     cards.forEach((card, index) => {
-      const front = index === selectedIndex || index === wrap(selectedIndex + 1);
+      const front = index === selectedIndex || (!compactRing.matches && index === wrap(selectedIndex + 1));
       card.tabIndex = isRing() && !front ? -1 : 0;
     });
   }
@@ -228,7 +255,11 @@
   function rotate(time) {
     const elapsed = rotationTime ? Math.min(time - rotationTime, 64) : 0;
     rotationTime = time;
-    position = wrap(position + elapsed * .68 / (4400 * angleStep));
+    // Ease past the center of each phone-sized panel so it has time to be seen.
+    const distanceFromCenter = Math.abs(position - Math.round(position));
+    const mobileSpeed = (0.56 + 2.4 * Math.sin(Math.PI * distanceFromCenter) ** 4) / 4900;
+    const speed = compactRing.matches ? mobileSpeed : .68 / (4400 * angleStep);
+    position = wrap(position + elapsed * speed);
     destination = Math.round(position);
     const index = wrap(destination);
     if (index !== selectedIndex) {
@@ -337,6 +368,7 @@
     image.decoding = 'async';
     image.draggable = false;
     if (moment.position) image.style.setProperty('--journey-position', moment.position);
+    if (moment.ringRatio) image.style.setProperty('--journey-ring-ratio', moment.ringRatio);
 
     const label = document.createElement('span');
     label.className = 'journey-card-title';
@@ -490,11 +522,15 @@
   });
 
   function resizeRing() {
-    radius = stage.clientWidth * .56;
+    radius = stage.clientWidth * (compactRing.matches ? .83 : .56);
     perspective = Number.parseFloat(getComputedStyle(stage).perspective) || 1700;
     paintRing();
   }
 
+  compactRing.addEventListener('change', () => {
+    resizeRing();
+    updateSelection(false);
+  });
   new ResizeObserver(resizeRing).observe(stage);
   new IntersectionObserver(([entry]) => {
     stageVisible = entry.isIntersecting;
