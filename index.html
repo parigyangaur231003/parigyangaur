@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parigyan Gaur AI Engineer</title>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<script>
+if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('show-splash');
+}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@1,700&family=Unbounded:wght@800&family=Jost:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0a0c;--fg:#f3efe8;--mute:#8d8a85;--card:#141417;--line:#26262b;--acc:#ff3040;--acc2:#ffb199;--node:255,48,64;
@@ -13,6 +18,24 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
+.splash-screen{
+  display:none;position:fixed;inset:0;z-index:100;place-items:center;pointer-events:none;
+  background:radial-gradient(ellipse 360px 220px at 50% 48%,#250911,transparent 85%),#030303;
+}
+.splash-brand{display:grid;justify-items:center;gap:clamp(16px,3vw,26px);width:min(72vw,360px)}
+.splash-brand img{display:block;width:100%;height:auto;mix-blend-mode:screen}
+.splash-brand::after{
+  content:"";width:min(38%,132px);height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#ff3040,#ff8a9e);transform-origin:left;
+}
+@media(prefers-reduced-motion:no-preference){
+  .show-splash .splash-screen{display:grid;animation:splash-exit .36s ease-in .96s both}
+  .show-splash .splash-brand img{animation:splash-logo .48s ease-out both}
+  .show-splash .splash-brand::after{animation:splash-progress .72s ease-out .14s both}
+}
+@keyframes splash-logo{from{opacity:0;transform:translateY(7px) scale(.97)}}
+@keyframes splash-progress{from{transform:scaleX(0)}}
+@keyframes splash-exit{to{opacity:0;visibility:hidden}}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
 #net{position:fixed;inset:0;z-index:0;width:100%;height:100%}
 #glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(var(--node),.14),transparent 65%);left:50%;top:30%}
@@ -384,6 +407,11 @@ canvas.footer-binary-portrait{filter:none}
 <link rel="stylesheet" href="journey.css?v=mobile-ring-2">
 </head>
 <body>
+<div class="splash-screen" aria-hidden="true">
+  <div class="splash-brand">
+    <img src="assets/pg-ai-wordmark.webp" alt="" width="760" height="268" fetchpriority="high">
+  </div>
+</div>
 <canvas id="net"></canvas><canvas id="net2"></canvas><div id="glow"></div>
 <nav class="mono"><a class="logo" href="#top">PG<b>.</b>AI</a><div class="nl"><a href="#term">TERMINAL</a><a href="#work">PROJECTS</a><a href="#path">EXPERIENCE</a><a href="#journey">JOURNEY</a><a href="#certifications">CERTIFICATIONS</a><a href="#publication">PUBLICATION</a><a href="#hello">CONTACT</a></div><a class="navcta" href="#hello"><i>→</i>LET’S TALK</a></nav>
 <main id="top">
@@ -945,7 +973,7 @@ function initHeadingAppearances(){
     if (!total) return;
 
     // Keep the accessible name stable while the visual text changes.
-    const needsLabel = heading.tagName !== 'DIV' && !heading.hasAttribute('aria-label');
+    const needsLabel = !heading.hasAttribute('aria-label');
     if (needsLabel) heading.setAttribute('aria-label', heading.innerText.replace(/\s+/g, ' ').trim());
     let frame = 0;
 
@@ -978,23 +1006,35 @@ function initHeadingAppearances(){
 
   const observer = new IntersectionObserver(entries => {
     for (const { target: heading, isIntersecting } of entries){
-      const inDialog = Boolean(heading.closest('dialog'));
-      if (!isIntersecting){
-        if (inDialog) active.get(heading)?.();
-        continue;
-      }
-      if (!inDialog) observer.unobserve(heading);
+      if (!isIntersecting) continue;
+      observer.unobserve(heading);
       heading.closest('.rv')?.classList.add('on');
       reveal(heading);
     }
   }, { threshold: 0.15 });
 
-  document.querySelectorAll('h1, h2, h3, h4, h5, h6, .hd').forEach(heading => observer.observe(heading));
+  document.querySelectorAll('h2.tech-heading').forEach(heading => observer.observe(heading));
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) active.forEach(finish => finish());
   });
 }
-initHeadingAppearances();
+const [splashExit] = $('.splash-screen').getAnimations?.() ?? [];
+if (splashExit){
+  function dismissSplash(){
+    document.documentElement.classList.remove('show-splash');
+  }
+  function finishSplash(){
+    removeEventListener('pointerdown', dismissSplash);
+    removeEventListener('keydown', dismissSplash);
+    dismissSplash();
+    initHeadingAppearances();
+  }
+  addEventListener('pointerdown', dismissSplash, { once: true });
+  addEventListener('keydown', dismissSplash, { once: true });
+  splashExit.finished.then(finishSplash, finishSplash);
+} else {
+  initHeadingAppearances();
+}
 
 // magnetic buttons, card light
 document.querySelectorAll('.btn,.badge').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.25}px`});b.addEventListener('pointerleave',()=>b.style.translate='')});
