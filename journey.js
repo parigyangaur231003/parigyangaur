@@ -164,6 +164,12 @@
           alt: 'Parigyan outside the Rajasthan Centre of Advanced Technology building',
           position: '50% 71%',
         },
+        {
+          file: 'rcat-group', title: 'R-CAT group photo',
+          caption: 'A group photo outside the Rajasthan Centre of Advanced Technology.',
+          alt: 'A large group posing outside the blue glass R-CAT building',
+          ringRatio: '20 / 9',
+        },
       ],
     },
   ];

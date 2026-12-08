@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parigyan Gaur AI Engineer</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@1,700&family=Unbounded:wght@800&family=Jost:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0a0c;--fg:#f3efe8;--mute:#8d8a85;--card:#141417;--line:#26262b;--acc:#ff3040;--acc2:#ffb199;--node:255,48,64;
@@ -45,8 +46,9 @@ h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;margin-bottom:34px}
 .term{background:#0c0c0e;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 70px -40px #000;color:#e9e5dd}
 .bar{display:flex;gap:7px;padding:12px 16px;background:#17171b}
 .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
-#out{padding:18px;height:clamp(380px,54vh,560px);overflow-y:auto;font-size:15px}
+#out{position:relative;padding:18px;height:clamp(380px,54vh,560px);overflow-y:auto;font-size:15px}
 #out p{margin-bottom:8px;animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(4px)}}
+#out .terminal-about p{margin-bottom:1em;line-height:1.6}
 #out .u{color:#ff6b78}#out .k{color:#ffb199}
 .row{display:flex;border-top:1px solid #222;padding:12px 18px;font-size:15px}
 .row span{color:#ff6b78;margin-right:10px}
@@ -270,7 +272,7 @@ nav:after{content:"";position:absolute;inset:0;pointer-events:none;background:ra
 .pv{position:fixed;left:0;top:0;z-index:45;pointer-events:none;padding:8px 16px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;font-weight:600;opacity:0;white-space:nowrap;transition:opacity .2s}.pv.on{opacity:1}
 .ft{position:relative;z-index:2;text-align:left;margin-top:80px;padding:100px 5vw 0;overflow:hidden;border-top:1px solid var(--line);background:radial-gradient(900px 420px at 50% 100%,rgba(var(--node),.3),transparent 70%)}
 .ft .top{display:grid;grid-template-columns:1fr auto;gap:50px;align-items:end;max-width:1300px;margin:0 auto}
-.ft h2.cta2{font:800 clamp(38px,7.2vw,118px)/.95 'Jost','Space Grotesk',sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:0}.cta2{color:var(--fg)}.cta2 em{font-style:normal;color:var(--acc)}
+.ft h2.cta2{font:800 clamp(32px,4.8vw,73px)/1.02 'Jost','Space Grotesk',sans-serif;letter-spacing:-.035em;text-wrap:balance;margin:0}.cta2{color:var(--fg)}.cta2 em{color:var(--acc)}
 .hi{position:relative;width:clamp(120px,13vw,180px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;text-align:center;font-size:14px;font-weight:700;line-height:1.3;letter-spacing:.08em;text-decoration:none;transition:transform .3s}.hi:hover{transform:scale(1.08)}
 .hi:before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed var(--acc);animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .footer-scene{position:relative;isolation:isolate;max-width:1300px;margin:42px auto 0;scroll-margin-top:68px}
@@ -383,7 +385,7 @@ canvas.footer-binary-portrait{filter:none}
 </head>
 <body>
 <canvas id="net"></canvas><canvas id="net2"></canvas><div id="glow"></div>
-<nav class="mono"><a class="logo" href="#top">PG<b>.</b>AI</a><div class="nl"><a href="#work">PROJECTS</a><a href="#term">TERMINAL</a><a href="#path">EXPERIENCE</a><a href="#journey">JOURNEY</a><a href="#certifications">CERTIFICATIONS</a><a href="#publication">PUBLICATION</a><a href="#hello">CONTACT</a></div><a class="navcta" href="#hello"><i>→</i>LET’S TALK</a></nav>
+<nav class="mono"><a class="logo" href="#top">PG<b>.</b>AI</a><div class="nl"><a href="#term">TERMINAL</a><a href="#work">PROJECTS</a><a href="#path">EXPERIENCE</a><a href="#journey">JOURNEY</a><a href="#certifications">CERTIFICATIONS</a><a href="#publication">PUBLICATION</a><a href="#hello">CONTACT</a></div><a class="navcta" href="#hello"><i>→</i>LET’S TALK</a></nav>
 <main id="top">
 <div id="hw" style="height:240vh;position:relative"><div class="hero2">
 <div class="hl"><div class="tag mono"><i></i>AI Engineer · Fresher</div>
@@ -405,6 +407,18 @@ canvas.footer-binary-portrait{filter:none}
 <div id="out"></div>
 <div class="chips" id="chips"></div>
 <div class="row"><span>$</span><input id="cmd" autocomplete="off" spellcheck="false" placeholder="type a command, e.g. help"></div></div>
+<template id="terminal-about">
+  <div class="terminal-about">
+    <p>I'm Parigyan Gaur, an AI Engineer, software developer, and technology enthusiast with a passion for building intelligent, innovative, and impactful solutions. I thrive at the intersection of artificial intelligence, software engineering, research, and problem solving.</p>
+    <p>I hold a B.Tech in Computer Science and Engineering with a specialization in Artificial Intelligence and Machine Learning from JECRC University. During my professional journey at GlobalLogic, I gained practical experience working with advanced AI architectures, intelligent retrieval systems, and emerging technologies.</p>
+    <p>My technical expertise spans Generative AI, Agentic AI, Large Language Models (LLMs), Retrieval Augmented Generation (RAG), Deep Learning, Natural Language Processing, Computer Vision, and intelligent automation. I'm particularly interested in developing autonomous AI agents, multiagent systems, and intelligent applications that can reason, plan, adapt, and execute complex tasks.</p>
+    <p>Beyond artificial intelligence, I enjoy working across the entire software development lifecycle, from conceptualizing ideas and designing system architectures to developing applications, integrating APIs, optimizing performance, and deploying solutions.</p>
+    <p>I believe the true potential of artificial intelligence lies not just in automating tasks but in augmenting human capabilities, simplifying complexity, and solving meaningful challenges in the real world. My approach combines technical expertise, analytical thinking, creativity, and a mindset focused on product development.</p>
+    <p>Outside the world of technology, I'm passionate about fitness, automobiles, motorcycles, and watches. I value discipline, consistency, personal growth, and the pursuit of excellence in everything I do.</p>
+    <p>I'm constantly exploring emerging technologies, experimenting with new ideas, and challenging myself to grow both professionally and personally. My ultimate goal is to contribute to a future where technology is not only intelligent but also reliable, secure, accessible, and genuinely beneficial to humanity.</p>
+    <p><strong>Driven by curiosity. Defined by discipline. Powered by intelligence. Built for the future.</strong></p>
+  </div>
+</template>
 </section>
 
 
@@ -559,7 +573,7 @@ canvas.footer-binary-portrait{filter:none}
 
 </main>
 <footer class="ft" id="ft">
-<div class="top"><h2 class="cta2">Let’s build<br>something <em>intelligent.</em></h2><a class="hi mono" href="#hello">SAY<br>HELLO</a></div>
+<div class="top"><h2 class="cta2">Let's shake hands and build<br>something <em>intelligent &amp; secure.</em></h2><a class="hi mono" href="#hello">SAY<br>HELLO</a></div>
 <div class="footer-scene" id="footer-scene">
   <div class="footer-stage" id="hello">
     <img class="footer-portrait" src="assets/photo-footer.webp" alt="Parigyan Gaur smiling in a blue checked shirt" width="1086" height="1448" loading="lazy" decoding="async">
@@ -671,9 +685,12 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*8+'deg');c.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-8+'deg')};c.onpointerleave=()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
 // terminal
 const out=$('#out'),inp=$('#cmd');
+function resetTerminal(){
+  out.innerHTML = '<p>Welcome. I’m Parigyan’s portfolio shell. Type <span class=k>help</span> or tap a chip below.</p>';
+}
 const C={
 help:()=>'commands: <span class=k>about · skills · projects · experience · certs · github · linkedin · contact · whoami · clear</span>',
-about:()=>'AI developer and fresher AI/ML engineer (B.Tech CSE, AI/ML @ JECRC, 2026) building AI tools that simplify complex tasks. Obsessed with making LLMs reason, retrieve and act.',
+about:()=>$('#terminal-about').content.cloneNode(true),
 whoami:()=>'parigyan — builds agents, breaks benchmarks, ships anyway.',
 skills:()=>'<span class=k>lang</span> Python, Java, SQL<br><span class=k>ml</span> TensorFlow, PyTorch, scikit-learn, NLP, CV<br><span class=k>llm</span> RAG, LangChain, LangGraph, LlamaIndex, AutoGen<br><span class=k>data</span> Pandas, NumPy, Matplotlib, MySQL, vector DBs',
 projects:()=>'IRAA — agentic voice assistant (IJIRT-published)<br>VakeelG — RAG legal assistant Android app<br>CharakBot — medical chatbot (LangChain, Mistral, FAISS)<br>KalpAI — AI mental health companion<br>NeuraQuery — multi-domain AI chatbot<br>ResumeXpert — AI resume / ATS analyzer',
@@ -683,13 +700,26 @@ experience:()=>'GlobalLogic — AI Intern (advanced RAG)<br>GK Infra Engineers �
 certs:()=>'Anthropic MCP · NVIDIA anomaly detection · IBM ML with Python · IBM TensorFlow<br><a href="#certifications">View certifications ↗</a>',
 contact:()=>'parigyangaur@gmail.com · +91 83770 02929<br><a href=https://github.com/parigyangaur231003 target=_blank>GitHub</a> · <a href=https://www.linkedin.com/in/parigyan-gaur target=_blank>LinkedIn</a>',
 sudo:()=>'nice try. but I’m hireable without root 😉',
-clear:()=>{out.innerHTML='';return null}};
-function run(c){c=c.trim().toLowerCase();if(!c)return;out.insertAdjacentHTML('beforeend',`<p><span class=u>$</span> ${c.replace(/</g,'&lt;')}</p>`);
-const f=C[c.split(' ')[0]];const r=f?f():`command not found: ${c} — try <span class=k>help</span>`;if(r)out.insertAdjacentHTML('beforeend',`<p>${r}</p>`);out.scrollTop=out.scrollHeight}
+clear:resetTerminal};
+function run(input){
+  const command = input.trim().toLowerCase();
+  if (!command) return;
+  out.insertAdjacentHTML('beforeend', `<p><span class=u>$</span> ${esc(command)}</p>`);
+  const prompt = out.lastElementChild;
+  const name = command.split(' ')[0];
+  const result = Object.hasOwn(C, name) ? C[name]() : `command not found: ${esc(command)} — try <span class=k>help</span>`;
+  if (result instanceof DocumentFragment){
+    out.append(result);
+    out.scrollTop = prompt.offsetTop - out.firstElementChild.offsetTop;
+    return;
+  }
+  if (result) out.insertAdjacentHTML('beforeend', `<p>${result}</p>`);
+  out.scrollTop = out.scrollHeight;
+}
 inp.onkeydown=e=>{if(e.key==='Enter'){run(inp.value);inp.value=''}};
 $('#chips').innerHTML=['about','skills','projects','experience','github','contact','clear'].map(x=>`<button>${x}</button>`).join('');
 $('#chips').onclick=e=>e.target.tagName==='BUTTON'&&run(e.target.textContent);
-out.innerHTML='<p>Welcome. I’m Parigyan’s portfolio shell. Type <span class=k>help</span> or tap a chip below.</p>';
+resetTerminal();
 // counters
 document.querySelectorAll('[data-n]').forEach(el=>{const t=+el.dataset.n,d=el.dataset.d|0;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();const s=performance.now();(function f(n){const k=Math.min(1,(n-s)/1400);el.textContent=(t*(1-Math.pow(1-k,3))).toFixed(d)+(el.dataset.s||'');k<1&&requestAnimationFrame(f)})(s)}}).observe(el)});
 
@@ -893,8 +923,80 @@ function initExperienceRoad(){
 }
 initExperienceRoad();
 
-// heading scramble, magnetic buttons, card light
-document.querySelectorAll('h2').forEach(h=>{const n=h.lastChild;if(!n||n.nodeType!==3)return;const t=n.textContent,ab='ABCDEFGHJKLMNPRSTUVXYZ#%&*';new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();let i=0;const iv=setInterval(()=>{n.textContent=t.split('').map((ch,k)=>k<i||ch===' '?ch:ab[Math.random()*ab.length|0]).join('');if(++i>t.length){clearInterval(iv);n.textContent=t}},35)}}).observe(h)});
+function initHeadingAppearances(){
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const active = new Map();
+  const isGlyph = /[\p{L}\p{N}]/u;
+  const letterPool = 'ABCDEFGHJKLNOPQRSTUVXYZ';
+  const frameCount = 22;
+
+  function reveal(heading){
+    if (reducedMotion.matches || active.has(heading)) return;
+    const parts = [];
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    let total = 0;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()){
+      const glyphs = [...node.data];
+      const count = glyphs.filter(glyph => isGlyph.test(glyph)).length;
+      if (!count) continue;
+      parts.push({ node, glyphs, text: node.data });
+      total += count;
+    }
+    if (!total) return;
+
+    // Keep the accessible name stable while the visual text changes.
+    const needsLabel = heading.tagName !== 'DIV' && !heading.hasAttribute('aria-label');
+    if (needsLabel) heading.setAttribute('aria-label', heading.innerText.replace(/\s+/g, ' ').trim());
+    let frame = 0;
+
+    function finish(){
+      clearInterval(timer);
+      for (const { node, text } of parts) node.data = text;
+      if (needsLabel) heading.removeAttribute('aria-label');
+      active.delete(heading);
+    }
+
+    const timer = setInterval(() => {
+      frame += 1;
+      if (frame >= frameCount || !heading.isConnected || !heading.contains(parts[0].node)){
+        finish();
+        return;
+      }
+      const revealed = Math.floor(total * frame / frameCount);
+      let position = 0;
+      for (const { node, glyphs } of parts){
+        node.data = glyphs.map(glyph => {
+          if (!isGlyph.test(glyph) || position++ < revealed) return glyph;
+          const pool = /[Iil1]/.test(glyph) ? 'IJil' : /[MWmw]/.test(glyph) ? 'MWmw' : letterPool;
+          const nextGlyph = pool[Math.floor(Math.random() * pool.length)];
+          return glyph === glyph.toLowerCase() ? nextGlyph.toLowerCase() : nextGlyph.toUpperCase();
+        }).join('');
+      }
+    }, 35);
+    active.set(heading, finish);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    for (const { target: heading, isIntersecting } of entries){
+      const inDialog = Boolean(heading.closest('dialog'));
+      if (!isIntersecting){
+        if (inDialog) active.get(heading)?.();
+        continue;
+      }
+      if (!inDialog) observer.unobserve(heading);
+      heading.closest('.rv')?.classList.add('on');
+      reveal(heading);
+    }
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('h1, h2, h3, h4, h5, h6, .hd').forEach(heading => observer.observe(heading));
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) active.forEach(finish => finish());
+  });
+}
+initHeadingAppearances();
+
+// magnetic buttons, card light
 document.querySelectorAll('.btn,.badge').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.25}px`});b.addEventListener('pointerleave',()=>b.style.translate='')});
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--lx',e.clientX-r.left+'px');c.style.setProperty('--ly',e.clientY-r.top+'px')}));
 // footer
@@ -965,6 +1067,6 @@ const K='ArrowUpArrowUpArrowDownArrowDownArrowLeftArrowRightArrowLeftArrowRightb
 addEventListener('keydown',e=>{if(document.activeElement===inp)return;kb=(kb+e.key).slice(-K.length);if(kb===K){window.kon=1;$('#pt').classList.toggle('off');document.documentElement.style.setProperty('--acc','#38e8a0');document.documentElement.style.setProperty('--node','56,232,160')}});
 </script>
 <script src="footer-scene.js?v=portrait-motion" defer></script>
-<script src="journey.js?v=mobile-ring-2" defer></script>
+<script src="journey.js?v=rcat-group" defer></script>
 </body>
 </html>
